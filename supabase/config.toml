@@ -1,0 +1,21 @@
+# Supabase CLI config for local development.
+# Run `supabase init` once to regenerate the full file if you need
+# features beyond this minimal starting point (storage, edge functions, etc).
+project_id = "solana-pasundan"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+
+[db]
+port = 54322
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3001"]

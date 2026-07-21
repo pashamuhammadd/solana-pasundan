@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-ink text-white;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink text-white antialiased;
+  }
+}

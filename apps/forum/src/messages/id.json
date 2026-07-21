@@ -1,0 +1,26 @@
+{
+  "nav": {
+    "mainSite": "Solana Pasundan",
+    "newThread": "Buat Thread",
+    "login": "Login di solanapasundan.fun"
+  },
+  "categories": {
+    "title": "Forum Solana Pasundan",
+    "subtitle": "Diskusi teknis, showcase proyek, dan ruang kolaborasi builder."
+  },
+  "thread": {
+    "reply": "Balas",
+    "replyPlaceholder": "Tulis balasan...",
+    "submitReply": "Kirim Balasan",
+    "upvote": "Upvote",
+    "bookmark": "Simpan",
+    "loginToReply": "Login lewat solanapasundan.fun untuk membalas."
+  },
+  "newThread": {
+    "title": "Buat Thread Baru",
+    "category": "Kategori",
+    "threadTitle": "Judul",
+    "body": "Isi",
+    "submit": "Publikasikan"
+  }
+}

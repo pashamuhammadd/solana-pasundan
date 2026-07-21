@@ -1,0 +1,35 @@
+{
+  "nav": {
+    "about": "Tentang",
+    "builders": "Builder",
+    "events": "Event",
+    "forum": "Forum",
+    "connectWallet": "Connect Wallet"
+  },
+  "home": {
+    "tagline": "BUILD · CONNECT · ELEVATE",
+    "heroTitle": "Komunitas builder Solana untuk Pasundan & Indonesia",
+    "heroSubtitle": "Bukan komunitas trading atau meme coin. Solana Pasundan adalah rumah bagi developer, designer, animator, dan kreator yang membangun ekosistem Solana secara nyata.",
+    "ctaPrimary": "Gabung Komunitas",
+    "ctaSecondary": "Lihat Forum",
+    "statsBuilders": "Builder Terdaftar",
+    "statsProjects": "Proyek Dibangun",
+    "statsEvents": "Aktivitas Komunitas",
+    "focusTitle": "Fokus kami",
+    "focusDev": "Belajar & Membangun",
+    "focusDevBody": "Workshop, mentoring, dan builder session untuk developer, designer, dan kreator di semua level.",
+    "focusCollab": "Kolaborasi Nyata",
+    "focusCollabBody": "Temukan co-founder, tim hackathon, dan kolaborator lintas disiplin di directory builder.",
+    "focusEcosystem": "Ekosistem Solana Indonesia",
+    "focusEcosystemBody": "Menjembatani builder lokal dengan grant, hackathon, dan peluang dari ekosistem Solana global."
+  },
+  "onboarding": {
+    "title": "Lengkapi profil builder kamu",
+    "username": "Username",
+    "displayName": "Nama Tampilan",
+    "role": "Kategori Peran",
+    "skills": "Skill Tags (pisahkan dengan koma)",
+    "portfolio": "Link Portofolio",
+    "submit": "Simpan Profil"
+  }
+}

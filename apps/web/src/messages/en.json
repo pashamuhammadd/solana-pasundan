@@ -1,0 +1,35 @@
+{
+  "nav": {
+    "about": "About",
+    "builders": "Builders",
+    "events": "Events",
+    "forum": "Forum",
+    "connectWallet": "Connect Wallet"
+  },
+  "home": {
+    "tagline": "BUILD · CONNECT · ELEVATE",
+    "heroTitle": "The Solana builder community for Pasundan & Indonesia",
+    "heroSubtitle": "Not a trading group or meme coin community. Solana Pasundan is a home for developers, designers, animators, and creators actually building the Solana ecosystem.",
+    "ctaPrimary": "Join the Community",
+    "ctaSecondary": "Browse the Forum",
+    "statsBuilders": "Registered Builders",
+    "statsProjects": "Projects Shipped",
+    "statsEvents": "Community Activities",
+    "focusTitle": "What we focus on",
+    "focusDev": "Learn & Build",
+    "focusDevBody": "Workshops, mentoring, and builder sessions for developers, designers, and creators at every level.",
+    "focusCollab": "Real Collaboration",
+    "focusCollabBody": "Find co-founders, hackathon teammates, and cross-discipline collaborators in the builder directory.",
+    "focusEcosystem": "Indonesia's Solana Ecosystem",
+    "focusEcosystemBody": "Connecting local builders with grants, hackathons, and opportunities from the wider Solana ecosystem."
+  },
+  "onboarding": {
+    "title": "Complete your builder profile",
+    "username": "Username",
+    "displayName": "Display Name",
+    "role": "Role Category",
+    "skills": "Skill Tags (comma separated)",
+    "portfolio": "Portfolio Link",
+    "submit": "Save Profile"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "nav": {
+    "mainSite": "Solana Pasundan",
+    "newThread": "New Thread",
+    "login": "Log in at solanapasundan.fun"
+  },
+  "categories": {
+    "title": "Solana Pasundan Forum",
+    "subtitle": "Technical discussion, project showcases, and a space for builders to collaborate."
+  },
+  "thread": {
+    "reply": "Reply",
+    "replyPlaceholder": "Write a reply...",
+    "submitReply": "Post Reply",
+    "upvote": "Upvote",
+    "bookmark": "Bookmark",
+    "loginToReply": "Log in via solanapasundan.fun to reply."
+  },
+  "newThread": {
+    "title": "Create a New Thread",
+    "category": "Category",
+    "threadTitle": "Title",
+    "body": "Body",
+    "submit": "Publish"
+  }
+}
