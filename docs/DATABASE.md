@@ -43,6 +43,15 @@ every operation, and only the service-role key (used exclusively in the
 a client that could read pending nonces would make the challenge-response
 scheme pointless.
 
+## rate_limit_hits
+
+Backs a simple sliding-window rate limiter for `/api/auth/challenge` and
+`/api/auth/verify` (`apps/web/src/lib/rate-limit.ts`). Same default-deny RLS
+pattern as `auth_challenges` — only the service-role key touches it. Rows
+are opportunistically deleted after an hour by the rate limiter itself
+(no cron/scheduled job needed at this scale). Added 2026-07-22 — see
+`docs/ARCHITECTURE.md` §3.
+
 ## forum_categories / forum_threads / forum_posts
 
 Standard Reddit-shaped structure: categories → threads → posts (replies).
@@ -52,14 +61,16 @@ list under a thread — the data model doesn't need to change when nested
 reply UI is added.
 
 `forum_threads.comment_count` and `.upvote_count` are denormalized
-counters. `comment_count` is kept in sync by a trigger
-(`forum_posts_after_insert`) — safe because it's a single `+1` on insert.
-`upvote_count` is **not** trigger-maintained; it's updated by the Next.js
-server action with a read-then-write, which has a race condition under
-concurrent votes. Documented as a known limitation in
-`docs/ARCHITECTURE.md` §3 — replace with a `SECURITY DEFINER` Postgres
-function (`increment_thread_upvotes`) that does `upvote_count = upvote_count + 1`
-in a single atomic statement before the forum has meaningful traffic.
+counters. `comment_count` is kept in sync by the `forum_posts_after_insert`
+trigger, and `upvote_count` by the Next.js server action calling
+`increment_thread_upvotes`/`decrement_thread_upvotes`. Both are
+`SECURITY DEFINER` Postgres functions/triggers (see
+`supabase/migrations/0002_fix_forum_counters.sql`) — necessary because the
+`forum_threads` UPDATE policy is author-only, so a plain client-scoped
+UPDATE from anyone else voting/replying would be silently filtered to 0
+rows by RLS. `SECURITY DEFINER` here is safe because the functions can only
+ever nudge `upvote_count` by exactly ±1 — nothing caller-controlled reaches
+the SQL.
 
 ## forum_votes / bookmarks
 

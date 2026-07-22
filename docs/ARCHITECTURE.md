@@ -50,42 +50,70 @@ See `supabase/migrations/0001_init.sql` for the full schema and
   the service-role key (which bypasses RLS) can touch it. That's
   intentional: nonces should never be readable by the client.
 
-## 3. Auth: wallet-first, with a username/password fallback
+## 3. Auth: wallet-first
 
-The user's stated priority: **wallet-based login is primary**, but
-username/password should also work, and *every* account must eventually
-connect a verified wallet (for future badges/points).
+The user's stated priority: **wallet-based login is primary**, and *every*
+account must eventually connect a verified wallet (for future
+badges/points). A username/password fallback was scoped in the original
+requirements but **was never actually built** — there's no signup/login
+form for it anywhere in the code. The "logged in, new wallet" branch below
+exists for that future fallback but is currently unreachable in production
+since the only way to get a session today is through the wallet flow. If
+the fallback isn't needed, it's safe to remove that branch; if it is, build
+the actual signup/login UI before relying on it.
 
 Flow implemented in `apps/web/src/app/api/auth/{challenge,verify}/route.ts`:
 
 1. Client asks for a challenge (`POST /api/auth/challenge` with the wallet
    address) → server generates a nonce, stores it in `auth_challenges`
-   (5 min TTL), returns a human-readable message to sign.
+   (5 min TTL), returns a human-readable message to sign. The message
+   includes the app's domain (`buildChallengeMessage` reads
+   `NEXT_PUBLIC_SITE_URL`) so a signature obtained via a phishing site that
+   forwards this API can't be silently replayed elsewhere — the signed text
+   itself states which site the signature is valid for (SIWS/SIWE-style
+   domain binding, added 2026-07-22 after an audit flagged the original
+   message as domain-unbound).
 2. Client calls `wallet.signMessage()` (no transaction, no fee — the wallet
    UI makes this clear) and posts the signature to
    `POST /api/auth/verify`.
 3. Server verifies the ed25519 signature against the stored nonce using
-   `tweetnacl`, marks the challenge consumed, then branches:
+   `tweetnacl`, atomically claims the challenge (`UPDATE ... WHERE
+   consumed_at IS NULL`, so a double-submit from a flaky connection can't
+   race through account creation twice), then branches:
    - **Known wallet** → sign in as the linked profile.
    - **Logged in, new wallet** → link the wallet to the current account
      (this is how a username/password user later satisfies "wajib connect
-     wallet").
+     wallet" — see the fallback note above, this path is currently dead
+     code).
    - **Unknown wallet, not logged in** → wallet-first signup: create a new
      `auth.users` row (with a synthetic `<address>@wallet.solanapasundan.fun`
      email — Supabase auth requires an email/phone identity, and this
      account never receives real mail), a minimal `profiles` row with a
      generated username, then redirect the client to `/onboarding` to pick
-     a real username/role/skills.
+     a real username/role/skills. Every write in this branch is
+     error-checked; if the profile or wallet_link insert fails, the
+     just-created `auth.users` row is deleted (cascades to profiles/
+     wallet_links) rather than leaving a signed-in user with no profile row.
 4. Session issuance is a server-side trick: `admin.auth.admin.generateLink`
    + `supabase.auth.verifyOtp` (server-side) sets the `sb-*` session
    cookies directly on the route handler's response — the browser never
    sees a magic link, it just ends up authenticated.
 
-**Known limitation to fix before real traffic:** the upvote counters in
-the forum (`forum_threads.upvote_count`) are updated with a read-then-write
-in a server action rather than an atomic SQL increment — fine for an MVP
-with low concurrency, but should become a `increment_thread_upvotes(id)`
-Postgres function before the forum has real concurrent voters.
+Both `/api/auth/challenge` and `/api/auth/verify` are rate-limited
+per-wallet and per-IP (`apps/web/src/lib/rate-limit.ts`, backed by the
+`rate_limit_hits` table — see `supabase/migrations/0003_rate_limit_hits.sql`
+for why this is a plain Postgres table instead of Redis/Upstash). Without
+this, a throwaway Solana keypair costs nothing to generate, so the endpoints
+were previously open to unlimited fake-account creation.
+
+**Fixed 2026-07-22 (was a known limitation):** the upvote/comment counters
+in the forum (`forum_threads.upvote_count`/`.comment_count`) used to be
+updated by a client-scoped UPDATE, which the `forum_threads` RLS policy
+(`auth.uid() = author_id`) silently filtered to 0 rows whenever anyone other
+than the thread's own author voted or replied — counters only moved for
+self-interaction. Both are now atomic `SECURITY DEFINER` Postgres functions
+(`increment_thread_upvotes`/`decrement_thread_upvotes`, and the
+comment-count trigger) — see `supabase/migrations/0002_fix_forum_counters.sql`.
 
 ## 4. Single sign-on across the two subdomains
 

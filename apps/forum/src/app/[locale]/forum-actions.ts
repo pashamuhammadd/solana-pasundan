@@ -91,37 +91,37 @@ export async function toggleThreadUpvote(locale: string, threadId: string) {
     .maybeSingle();
 
   if (existing) {
-    await supabase.from("forum_votes").delete().eq("id", existing.id);
-    await decrementThreadUpvotes(threadId);
+    const { error: deleteError } = await supabase.from("forum_votes").delete().eq("id", existing.id);
+    if (!deleteError) await decrementThreadUpvotes(threadId);
   } else {
-    await supabase.from("forum_votes").insert({
+    const { error: insertError } = await supabase.from("forum_votes").insert({
       voter_id: user!.id,
       votable_type: "thread",
       votable_id: threadId,
       value: 1
     });
-    await incrementThreadUpvotes(threadId);
+    if (!insertError) await incrementThreadUpvotes(threadId);
   }
 
   revalidatePath(`/${locale}/thread/${threadId}`);
 }
 
+// These call SECURITY DEFINER Postgres functions (see
+// supabase/migrations/0002_fix_forum_counters.sql) instead of doing a
+// read-then-write UPDATE from the client. Two reasons: (1) forum_threads'
+// UPDATE policy only allows the thread's own author, so a plain client-side
+// UPDATE from anyone else silently affects 0 rows and the counter never
+// moves; (2) a single atomic UPDATE inside the function avoids the
+// lost-update race a separate select-then-write would have under
+// concurrent votes.
 async function incrementThreadUpvotes(threadId: string) {
   const supabase = await getSupabaseServerClient();
-  const { data } = await supabase.from("forum_threads").select("upvote_count").eq("id", threadId).single();
-  await supabase
-    .from("forum_threads")
-    .update({ upvote_count: (data?.upvote_count ?? 0) + 1 })
-    .eq("id", threadId);
+  await supabase.rpc("increment_thread_upvotes", { p_thread_id: threadId });
 }
 
 async function decrementThreadUpvotes(threadId: string) {
   const supabase = await getSupabaseServerClient();
-  const { data } = await supabase.from("forum_threads").select("upvote_count").eq("id", threadId).single();
-  await supabase
-    .from("forum_threads")
-    .update({ upvote_count: Math.max(0, (data?.upvote_count ?? 1) - 1) })
-    .eq("id", threadId);
+  await supabase.rpc("decrement_thread_upvotes", { p_thread_id: threadId });
 }
 
 export async function toggleThreadBookmark(locale: string, threadId: string) {
