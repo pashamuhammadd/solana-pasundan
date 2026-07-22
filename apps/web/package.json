@@ -12,6 +12,7 @@
   "dependencies": {
     "@solana-pasundan/database": "workspace:*",
     "@solana-pasundan/ui": "workspace:*",
+    "@vercel/analytics": "^1.4.1",
     "@solana/wallet-adapter-react-ui": "^0.9.35",
     "@solana/web3.js": "^1.95.4",
     "bs58": "^6.0.0",

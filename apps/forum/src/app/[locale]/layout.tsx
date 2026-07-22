@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -14,7 +15,8 @@ export function generateStaticParams() {
 
 export const metadata: Metadata = {
   title: "Forum — Solana Pasundan",
-  description: "Diskusi teknis, showcase proyek, dan kolaborasi builder Solana Pasundan."
+  description: "Diskusi teknis, showcase proyek, dan kolaborasi builder Solana Pasundan.",
+  icons: { icon: "/favicon.svg", apple: "/logo.png" }
 };
 
 export default async function LocaleLayout({
@@ -68,6 +70,7 @@ export default async function LocaleLayout({
             <Wordmark />
           </footer>
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );

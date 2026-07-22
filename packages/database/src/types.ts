@@ -130,6 +130,21 @@ export interface ProfileBadge {
   awarded_at: string;
 }
 
+export interface ShowcaseProject {
+  id: string;
+  profile_id: string;
+  title: string;
+  slug: string;
+  tagline: string;
+  description: string;
+  cover_image_url: string | null;
+  project_url: string | null;
+  repo_url: string | null;
+  tags: string[];
+  created_at: string;
+  updated_at: string;
+}
+
 /** Minimal shape matching what @supabase/supabase-js expects for typed queries. */
 export type Database = {
   public: {
@@ -194,9 +209,25 @@ export type Database = {
         Update: Partial<ProfileBadge>;
         Relationships: [];
       };
+      showcase_projects: {
+        Row: ShowcaseProject;
+        Insert: Partial<ShowcaseProject> &
+          Pick<ShowcaseProject, "profile_id" | "title" | "slug" | "tagline" | "description">;
+        Update: Partial<ShowcaseProject>;
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      increment_thread_upvotes: {
+        Args: { p_thread_id: string };
+        Returns: void;
+      };
+      decrement_thread_upvotes: {
+        Args: { p_thread_id: string };
+        Returns: void;
+      };
+    };
     Enums: {
       role_category: RoleCategory;
     };

@@ -19,7 +19,7 @@ export function Navbar({
     <header className="sticky top-0 z-40 border-b border-ink-muted bg-ink/80 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <a href={homeHref} className="flex items-center gap-2">
-          <Logo className="h-8 w-8" />
+          <Logo className="h-8 w-8 object-contain" />
           <Wordmark className="hidden text-sm sm:inline" />
         </a>
 

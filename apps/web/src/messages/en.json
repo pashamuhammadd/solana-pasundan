@@ -2,6 +2,8 @@
   "nav": {
     "about": "About",
     "builders": "Builders",
+    "showcase": "Showcase",
+    "devlog": "Dev Log",
     "events": "Events",
     "forum": "Forum",
     "connectWallet": "Connect Wallet"
@@ -15,6 +17,12 @@
     "statsBuilders": "Registered Builders",
     "statsProjects": "Projects Shipped",
     "statsEvents": "Community Activities",
+    "aboutEyebrow": "WHAT WE ARE",
+    "aboutTitle": "A community for builders, not traders",
+    "aboutBody": "Solana Pasundan is an independent community for anyone who wants to learn, build, and grow in the Solana ecosystem — students, engineers, designers, animators, content creators, and founders alike. We're not a meme coin project, not an NFT drop, and not a trading group. Our focus is real: workshops, hackathons, mentoring, and a directory of the people actually shipping.",
+    "visionEyebrow": "OUR VISION",
+    "visionTitle": "The most trusted Solana community in Pasundan",
+    "visionBody": "We want to become the largest, most active, and most trusted Solana community in the Pasundan region — one that produces real developers, startups, products, and talent for the wider Solana ecosystem.",
     "focusTitle": "What we focus on",
     "focusDev": "Learn & Build",
     "focusDevBody": "Workshops, mentoring, and builder sessions for developers, designers, and creators at every level.",
@@ -22,6 +30,50 @@
     "focusCollabBody": "Find co-founders, hackathon teammates, and cross-discipline collaborators in the builder directory.",
     "focusEcosystem": "Indonesia's Solana Ecosystem",
     "focusEcosystemBody": "Connecting local builders with grants, hackathons, and opportunities from the wider Solana ecosystem."
+  },
+  "builders": {
+    "title": "Builder Directory",
+    "subtitle": "Developers, designers, animators, and creators building with Solana Pasundan.",
+    "searchPlaceholder": "Search by name, username, or skill...",
+    "searchButton": "Search",
+    "roleAll": "All roles",
+    "empty": "No builders yet. Be the first!",
+    "noResults": "No builders match your search.",
+    "role": {
+      "developer": "Developer",
+      "designer": "Designer",
+      "animator": "Animator",
+      "content_creator": "Content Creator",
+      "founder": "Founder",
+      "investor": "Investor",
+      "student": "Student",
+      "other": "Other"
+    }
+  },
+  "devlog": {
+    "title": "Dev Log",
+    "subtitle": "Live commit history straight from the Solana Pasundan GitHub repo.",
+    "empty": "No commits to show right now."
+  },
+  "showcase": {
+    "title": "Project Showcase",
+    "subtitle": "Real projects being built by Solana Pasundan builders.",
+    "submitCta": "Submit Your Project",
+    "empty": "No projects showcased yet. Be the first!",
+    "byBuilder": "Built by {name}",
+    "visitProject": "Visit Project",
+    "viewRepo": "View Repo",
+    "form": {
+      "heading": "Submit a project",
+      "title": "Project Title",
+      "tagline": "Short Tagline",
+      "description": "Description",
+      "projectUrl": "Project URL",
+      "repoUrl": "Repo URL (optional)",
+      "coverImageUrl": "Cover Image URL (optional)",
+      "tags": "Tags (comma separated)",
+      "submit": "Submit Project"
+    }
   },
   "onboarding": {
     "title": "Complete your builder profile",

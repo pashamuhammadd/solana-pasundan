@@ -1,6 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Chip, RoleBadge } from "@solana-pasundan/ui";
+import { Chip, RoleBadge, BadgeList } from "@solana-pasundan/ui";
 import { getSupabaseServerClient } from "@/lib/supabase";
 
 export default async function BuilderProfilePage({
@@ -17,6 +17,17 @@ export default async function BuilderProfilePage({
   if (!profile) {
     notFound();
   }
+
+  const { data: badgeRows } = await supabase
+    .from("profile_badges")
+    .select("badges(slug, name, description)")
+    .eq("profile_id", profile.id);
+
+  type BadgeRow = { badges: { slug: string; name: string; description: string | null } | null };
+
+  const badges = ((badgeRows ?? []) as unknown as BadgeRow[])
+    .map((row) => row.badges)
+    .filter((badge): badge is { slug: string; name: string; description: string | null } => Boolean(badge));
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
@@ -39,6 +50,12 @@ export default async function BuilderProfilePage({
           <Chip key={tag}>{tag}</Chip>
         ))}
       </div>
+
+      {badges.length > 0 && (
+        <div className="mt-4">
+          <BadgeList badges={badges} />
+        </div>
+      )}
 
       {profile.bio && <p className="mt-6 text-white/70">{profile.bio}</p>}
 

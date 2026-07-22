@@ -2,6 +2,8 @@
   "nav": {
     "about": "Tentang",
     "builders": "Builder",
+    "showcase": "Showcase",
+    "devlog": "Dev Log",
     "events": "Event",
     "forum": "Forum",
     "connectWallet": "Connect Wallet"
@@ -15,6 +17,12 @@
     "statsBuilders": "Builder Terdaftar",
     "statsProjects": "Proyek Dibangun",
     "statsEvents": "Aktivitas Komunitas",
+    "aboutEyebrow": "SIAPA KAMI",
+    "aboutTitle": "Komunitas untuk builder, bukan trader",
+    "aboutBody": "Solana Pasundan adalah komunitas independen untuk siapa pun yang ingin belajar, membangun, dan berkembang di ekosistem Solana — mahasiswa, software engineer, designer, animator, content creator, hingga founder startup. Kami bukan proyek meme coin, bukan NFT, dan bukan komunitas trading. Fokus kami nyata: workshop, hackathon, mentoring, dan directory builder yang benar-benar membangun.",
+    "visionEyebrow": "VISI KAMI",
+    "visionTitle": "Komunitas Solana paling dipercaya di Pasundan",
+    "visionBody": "Kami ingin menjadi komunitas Solana terbesar, paling aktif, dan paling dipercaya di wilayah Pasundan — yang melahirkan developer, startup, produk, dan talenta berkualitas untuk ekosistem Solana yang lebih luas.",
     "focusTitle": "Fokus kami",
     "focusDev": "Belajar & Membangun",
     "focusDevBody": "Workshop, mentoring, dan builder session untuk developer, designer, dan kreator di semua level.",
@@ -22,6 +30,50 @@
     "focusCollabBody": "Temukan co-founder, tim hackathon, dan kolaborator lintas disiplin di directory builder.",
     "focusEcosystem": "Ekosistem Solana Indonesia",
     "focusEcosystemBody": "Menjembatani builder lokal dengan grant, hackathon, dan peluang dari ekosistem Solana global."
+  },
+  "builders": {
+    "title": "Builder Directory",
+    "subtitle": "Developer, designer, animator, dan kreator yang membangun bersama Solana Pasundan.",
+    "searchPlaceholder": "Cari nama, username, atau skill...",
+    "searchButton": "Cari",
+    "roleAll": "Semua peran",
+    "empty": "Belum ada builder terdaftar. Jadilah yang pertama!",
+    "noResults": "Tidak ada builder yang cocok dengan pencarian kamu.",
+    "role": {
+      "developer": "Developer",
+      "designer": "Designer",
+      "animator": "Animator",
+      "content_creator": "Content Creator",
+      "founder": "Founder",
+      "investor": "Investor",
+      "student": "Student",
+      "other": "Lainnya"
+    }
+  },
+  "devlog": {
+    "title": "Dev Log",
+    "subtitle": "Riwayat commit langsung dari repo GitHub Solana Pasundan.",
+    "empty": "Belum ada commit untuk ditampilkan saat ini."
+  },
+  "showcase": {
+    "title": "Project Showcase",
+    "subtitle": "Proyek nyata yang sedang dibangun oleh builder Solana Pasundan.",
+    "submitCta": "Submit Proyek Kamu",
+    "empty": "Belum ada proyek yang di-showcase. Jadilah yang pertama!",
+    "byBuilder": "Dibangun oleh {name}",
+    "visitProject": "Kunjungi Proyek",
+    "viewRepo": "Lihat Repo",
+    "form": {
+      "heading": "Submit proyek",
+      "title": "Judul Proyek",
+      "tagline": "Tagline Singkat",
+      "description": "Deskripsi",
+      "projectUrl": "URL Proyek",
+      "repoUrl": "URL Repo (opsional)",
+      "coverImageUrl": "URL Gambar Cover (opsional)",
+      "tags": "Tags (pisahkan dengan koma)",
+      "submit": "Submit Proyek"
+    }
   },
   "onboarding": {
     "title": "Lengkapi profil builder kamu",

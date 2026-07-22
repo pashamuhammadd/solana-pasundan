@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -18,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Solana Pasundan",
     description:
       "Komunitas builder Solana untuk Pasundan & Indonesia — belajar, membangun, dan berkolaborasi di ekosistem Solana.",
-    icons: { icon: "/favicon.svg" }
+    icons: { icon: "/favicon.svg", apple: "/logo.png" }
   };
 }
 
@@ -47,6 +48,8 @@ export default async function LocaleLayout({
               links={[
                 { href: `/${locale}#about`, label: t("about") },
                 { href: `/${locale}/builders`, label: t("builders") },
+                { href: `/${locale}/showcase`, label: t("showcase") },
+                { href: `/${locale}/devlog`, label: t("devlog") },
                 { href: `/${locale}#events`, label: t("events") },
                 { href: process.env.NEXT_PUBLIC_FORUM_URL ?? "/forum", label: t("forum") }
               ]}
@@ -55,6 +58,7 @@ export default async function LocaleLayout({
             <main>{children}</main>
           </Providers>
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );

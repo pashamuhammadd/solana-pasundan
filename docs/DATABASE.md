@@ -83,9 +83,24 @@ correct (one vote per user per thing).
 
 ## badges / profile_badges
 
-Empty of application logic on purpose — these tables exist purely so the
-"reputasi & poin kontribusi" item from the project brief doesn't require a
-migration that touches `profiles` later. No awarding logic, no UI yet.
+**Updated 2026-07-22:** the first badge is now live — "Kontributor Aktif",
+auto-awarded once a profile has 5+ combined `forum_threads` + `forum_posts`.
+Awarding is a `SECURITY DEFINER` trigger on both tables (see
+`supabase/migrations/0005_badge_auto_award.sql`), since `profile_badges` has
+no INSERT policy for regular users on purpose — it's system-awarded, not
+user-writable. Displayed via `BadgeList` on the builder profile page. Still
+no admin UI to award/revoke badges manually; that's a manual SQL insert for
+now if ever needed.
+
+## showcase_projects
+
+Self-serve project showcase — any authenticated builder can submit their
+own project (`/showcase/new`), no CMS or approval step, consistent with the
+single-role model. Public read, owner-only write, same RLS pattern as
+everything else. URL shape is `/showcase/[username]/[slug]` rather than a
+bare ID, joined via `profile_id` → `profiles.username` at request time (two
+sequential queries, not a PostgREST embedded filter — simpler and matches
+how `/builders/[username]` already looks profiles up).
 
 ## Row Level Security
 

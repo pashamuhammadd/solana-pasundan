@@ -145,14 +145,46 @@ logo itself is a **placeholder SVG approximation** in
 
 ## 7. What's deliberately not built yet
 
-Kept out of Phase 1 on purpose (avoid over-engineering ahead of need):
+Kept out on purpose (avoid over-engineering ahead of need):
 
-- Event/hackathon registration (user said this isn't a priority yet).
-- File uploads for project showcases (portfolio links only, per your answer).
-- Badges/points UI (the `badges`/`profile_badges` tables exist so the
-  schema won't need a breaking migration later, but there's no awarding
-  logic or UI).
+- Event/hackathon registration (not a priority yet).
+- Grant Center (explicitly deferred — no grants in this phase).
+- File uploads anywhere (avatars, showcase cover images) — external URL
+  links only, per the original decision. Revisit with Supabase Storage if
+  that ever changes.
+- Notifications (email or in-app) — none yet, by choice.
+- Forum search (Builder Directory search shipped 2026-07-22; forum search
+  is queued for when the forum itself becomes a priority).
 - Any admin/moderation surface (categories are seeded via migration; no
-  role system to gate a moderation UI yet).
+  role system to gate a moderation UI yet — still "too early" per the
+  2026-07-22 planning round).
 - Real-time forum updates (currently server-rendered + `revalidatePath`;
   fine at low traffic, revisit with Supabase Realtime if the forum gets busy).
+
+## 8. Phase 2 additions (2026-07-22)
+
+- **Builder Directory search** — `/builders` now takes `?q=` and `?role=`
+  query params, filtered server-side via a single `.or()` PostgREST filter
+  (username/display_name `ilike`, skill_tags `contains`). Plain `<form
+  method="get">`, no client JS required.
+- **Showcase Project** — see `docs/DATABASE.md` §showcase_projects.
+- **Badge auto-award** — see `docs/DATABASE.md` §badges / profile_badges.
+- **Dev Log** (`/devlog`) — pulls commit history live from the public
+  GitHub REST API (`apps/web/src/app/[locale]/devlog/page.tsx`), cached 5
+  minutes via Next's fetch `revalidate`. No database involved. Set
+  `GITHUB_TOKEN` in the environment if the repo ever goes private, or to
+  raise the 60 req/hr unauthenticated limit.
+- **Vercel Analytics** — `<Analytics />` from `@vercel/analytics/next`
+  wired into both apps' root layouts. Still needs to be turned on per
+  project in the Vercel dashboard (Project → Analytics tab) — installing
+  the package alone doesn't start collecting data.
+- **Landing page** — real Hero/About/Vision sections, live animated
+  counters (`AnimatedCounter`, `packages/ui/src/AnimatedCounter.tsx`) for
+  registered builders / showcased projects / forum threads instead of
+  hardcoded zeros, and a lightweight `Reveal` scroll-in wrapper
+  (IntersectionObserver-based, no animation library, respects
+  `prefers-reduced-motion`).
+- **Real logo** — `Logo` in `packages/ui/src/Logo.tsx` now renders
+  `/logo.png` (root-relative), which must exist in **both**
+  `apps/web/public/logo.png` and `apps/forum/public/logo.png` — same
+  per-app-copy pattern already used for `favicon.svg`.
