@@ -114,5 +114,39 @@
     "skills": "Skill Tags (pisahkan dengan koma)",
     "portfolio": "Link Portofolio",
     "submit": "Simpan Profil"
+  },
+  "meta": {
+    "defaultTitle": "Solana Pasundan — Komunitas Builder Solana untuk Pasundan & Indonesia",
+    "defaultDescription": "Solana Pasundan adalah komunitas independen untuk developer, designer, animator, dan kreator yang membangun ekosistem Solana di Pasundan & Indonesia. Bukan komunitas trading atau meme coin.",
+    "home": {
+      "title": "Komunitas Builder Solana untuk Pasundan & Indonesia",
+      "description": "Belajar, membangun, dan berkolaborasi di ekosistem Solana bersama komunitas builder independen Pasundan & Indonesia. Workshop, hackathon, mentoring, dan directory builder."
+    },
+    "builders": {
+      "title": "Builder Directory",
+      "description": "Jelajahi developer, designer, animator, dan kreator yang membangun ekosistem Solana bersama Solana Pasundan. Cari berdasarkan nama, username, atau skill."
+    },
+    "builderProfile": {
+      "titleSuffix": "Builder Solana Pasundan",
+      "fallbackBio": "Builder di komunitas Solana Pasundan."
+    },
+    "showcase": {
+      "title": "Project Showcase",
+      "description": "Proyek nyata yang sedang dibangun oleh builder Solana Pasundan di ekosistem Solana — dari dApp, tools, sampai game."
+    },
+    "showcaseNew": {
+      "title": "Submit Proyek Kamu"
+    },
+    "devlog": {
+      "title": "Dev Log",
+      "description": "Riwayat commit langsung dari repository GitHub Solana Pasundan — perkembangan platform secara transparan dan real-time."
+    },
+    "register": {
+      "title": "Buat Akun",
+      "description": "Daftar akun Solana Pasundan pakai username dan password, atau hubungkan wallet Solana kamu."
+    },
+    "onboarding": {
+      "title": "Lengkapi Profil"
+    }
   }
 }

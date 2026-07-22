@@ -1,7 +1,24 @@
+import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { ProfileCard } from "@solana-pasundan/ui";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { buildPageMetadata } from "@/lib/seo";
 import type { Profile, RoleCategory } from "@solana-pasundan/database";
+
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta.builders" });
+  return buildPageMetadata({
+    locale,
+    pathWithoutLocale: "/builders",
+    title: t("title"),
+    description: t("description")
+  });
+}
 
 const ROLE_OPTIONS: RoleCategory[] = [
   "developer",

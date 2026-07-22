@@ -1,6 +1,23 @@
+import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Button, AnimatedCounter, Reveal } from "@solana-pasundan/ui";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { buildPageMetadata, SITE_NAME, SITE_URL, jsonLdHtml } from "@/lib/seo";
+
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta.home" });
+  return buildPageMetadata({
+    locale,
+    pathWithoutLocale: "",
+    title: t("title"),
+    description: t("description")
+  });
+}
 
 export default async function HomePage({
   params
@@ -10,6 +27,21 @@ export default async function HomePage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("home");
+
+  // WebSite JSON-LD with a SearchAction: tells Google the Builder Directory
+  // search is a valid site search endpoint, which is what powers the
+  // sitelinks search box in search results for well-established sites.
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    url: SITE_URL,
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${SITE_URL}/${locale}/builders?q={search_term_string}`,
+      "query-input": "required name=search_term_string"
+    }
+  };
 
   // Real, live counts for the landing page stats — not hardcoded zeros.
   // All three tables are publicly readable via RLS, so a plain head-count
@@ -23,6 +55,11 @@ export default async function HomePage({
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml(websiteJsonLd) }}
+      />
       <section className="relative overflow-hidden bg-brand-gradient-radial">
         <div className="mx-auto flex max-w-4xl flex-col items-center px-4 py-24 text-center sm:px-6">
           <Reveal className="flex flex-col items-center">

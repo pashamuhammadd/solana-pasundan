@@ -1,9 +1,38 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Button } from "@solana-pasundan/ui";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { buildPageMetadata, SITE_URL, MAIN_SITE_URL, jsonLdHtml } from "@/lib/seo";
 import { createReply, toggleThreadBookmark, toggleThreadUpvote } from "../../forum-actions";
 import type { ForumPost } from "@solana-pasundan/database";
+
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string; threadId: string }>;
+}): Promise<Metadata> {
+  const { locale, threadId } = await params;
+  const supabase = await getSupabaseServerClient();
+  const { data: thread } = await supabase
+    .from("forum_threads")
+    .select("title, body")
+    .eq("id", threadId)
+    .maybeSingle();
+
+  if (!thread) {
+    return { robots: { index: false, follow: false } };
+  }
+
+  const description = thread.body.length > 160 ? `${thread.body.slice(0, 157)}...` : thread.body;
+
+  return buildPageMetadata({
+    locale,
+    pathWithoutLocale: `/thread/${threadId}`,
+    title: thread.title,
+    description
+  });
+}
 
 export default async function ThreadPage({
   params
@@ -31,8 +60,44 @@ export default async function ThreadPage({
       .order("created_at", { ascending: true })
   ]);
 
+  // DiscussionForumPosting JSON-LD: Google's schema for forum threads —
+  // eligible for discussion/forum rich results, and gives crawlers a
+  // structured view of author, reply count, and upvote count without
+  // having to parse the rendered HTML.
+  const threadJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "DiscussionForumPosting",
+    headline: thread.title,
+    text: thread.body,
+    url: `${SITE_URL}/${locale}/thread/${threadId}`,
+    datePublished: thread.created_at,
+    dateModified: thread.updated_at,
+    interactionStatistic: [
+      {
+        "@type": "InteractionCounter",
+        interactionType: "https://schema.org/LikeAction",
+        userInteractionCount: thread.upvote_count
+      },
+      {
+        "@type": "InteractionCounter",
+        interactionType: "https://schema.org/CommentAction",
+        userInteractionCount: thread.comment_count
+      }
+    ],
+    author: {
+      "@type": "Person",
+      name: author?.display_name ?? "Builder",
+      url: author?.username ? `${MAIN_SITE_URL}/${locale}/builders/${author.username}` : undefined
+    }
+  };
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml(threadJsonLd) }}
+      />
       <article>
         <h1 className="font-display text-2xl font-semibold">{thread.title}</h1>
         <p className="mt-1 text-sm text-white/40">

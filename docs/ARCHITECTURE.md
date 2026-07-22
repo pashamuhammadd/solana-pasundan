@@ -241,3 +241,89 @@ Kept out on purpose (avoid over-engineering ahead of need):
   `ShowcaseCard`) lift + glow on hover. All pure CSS transitions (Tailwind
   `transition-*`/`hover:*` utilities) — no animation library, negligible
   perf cost even on low-end phones.
+
+## 10. SEO (2026-07-22)
+
+Both apps are now set up for indexing (`solanapasundan.fun` +
+`forum.solanapasundan.fun` as separate properties in Google Search
+Console — verify each one separately; a single `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`
+covers `apps/web`, the forum doesn't have its own verification wired in
+yet since it's lower-priority).
+
+- **Per-page metadata** — every route now exports its own
+  `generateMetadata` (`apps/{web,forum}/src/lib/seo.ts` has the shared
+  `buildPageMetadata` helper) instead of one static title/description for
+  the whole site. Dynamic pages (builder profile, showcase detail,
+  category, thread) pull the actual record and 404 gracefully
+  (`{ robots: { index: false, follow: false } }`) if it doesn't exist,
+  rather than throwing.
+- **Title template** — the root layout sets `title: { default, template:
+  "%s · Solana Pasundan" }`; every child page just returns a bare title
+  (e.g. `"Builder Directory"`) and the brand suffix is appended
+  automatically. Don't reuse the site name inside a page-level title (it
+  would double up) — see how `meta.home.title` is phrased in the messages
+  files for the pattern.
+- **Canonical + hreflang** — `buildPageMetadata` sets `alternates.canonical`
+  and `alternates.languages` (id/en/x-default) for every page, pointing at
+  the un-prefixed path so query-string variants (e.g. `/builders?q=...`)
+  all consolidate to one canonical URL instead of being crawled as
+  duplicates.
+- **`noindex` pages** — gated/low-value routes (`/register`, `/onboarding`,
+  `/showcase/new`, `/new-thread`) get `robots: { index: false }` via their
+  own metadata rather than being blocked in `robots.txt` — blocking crawl
+  entirely would hide the noindex tag from Google and can backfire (see
+  the comment in `apps/{web,forum}/src/app/robots.ts`).
+- **`robots.ts` / `sitemap.ts`** — both apps have Next's file-convention
+  metadata routes (`src/app/robots.ts`, `src/app/sitemap.ts`, NOT inside
+  `[locale]/`). Sitemaps are generated from the database (every builder
+  profile, showcase project, forum category, and forum thread, in both
+  locales) via a new **cookie-free public Supabase client**
+  (`createSupabasePublicClient`, `packages/database/src/client-public.ts`)
+  — needed because `sitemap.ts`/`robots.ts`/`opengraph-image.tsx` aren't
+  guaranteed to run inside a request context the way pages are, so
+  `next/headers`' `cookies()` (required by the normal server client) isn't
+  safe to call there. Only ever touches public-read tables.
+- **OpenGraph / Twitter card images** — `next/og`'s `ImageResponse` (built
+  into Next, no extra dependency) generates share-card images on the fly.
+  A brand-gradient default at `[locale]/opengraph-image.tsx` in each app,
+  plus **personalized** ones for builder profiles and showcase projects
+  (display name/role/skills, or project title/tagline/tags) that fetch the
+  real record. Deliberately doesn't depend on the user's `logo.png` being
+  present in `public/` — it's all drawn with CSS gradients + text, so it
+  renders correctly with or without that file.
+- **JSON-LD structured data** — `Organization` (site-wide, in
+  `apps/web`'s root layout), `WebSite` + `SearchAction` (home page, powers
+  a sitelinks search box if Google ever grants one), `ProfilePage`/`Person`
+  (builder profile), `CreativeWork` (showcase detail), and
+  `DiscussionForumPosting` (forum thread — Google's schema for indexable
+  forum discussions, includes upvote/reply counts as
+  `InteractionCounter`s). All rendered via a shared `jsonLdHtml()` helper
+  that escapes `<` in the serialized JSON — several of these objects embed
+  user-generated content (bios, project descriptions, thread bodies),
+  and a literal `</script>` in that content would otherwise break out of
+  the script tag.
+- **Not done yet**: a real Search Console property hasn't been registered
+  (env var is present but empty until you do), and the forum app has no
+  verification tag of its own. Submitting both sitemaps
+  (`solanapasundan.fun/sitemap.xml`,
+  `forum.solanapasundan.fun/sitemap.xml`) in Search Console once verified
+  is the fastest way to get initial indexing moving, rather than waiting
+  for organic discovery.
+
+### ESLint disabled during `next build`
+
+Both apps' `next.config.mjs` now set `eslint: { ignoreDuringBuilds: true }`.
+This workspace has repeatedly hit `next build` failing with "Failed to
+load config '@solana-pasundan/config/eslint'" on the primary dev machine
+(Windows, project folder under OneDrive-synced Desktop) — pnpm's
+symlinked `node_modules` layout doesn't always resolve reliably once
+OneDrive's sync/reparse-point behavior gets involved, even though
+`packages/config` correctly declares `eslint-config-next` /
+`eslint-config-prettier` as its own dependencies and a clean reinstall
+fixes it *temporarily*. Since `next build` treats a failed ESLint config
+load as fatal (not a warning) by default, this one flaky step was
+blocking otherwise-successful builds. TypeScript's own type-check is
+unaffected and still runs (and still fails the build on real errors) —
+this only skips the separate ESLint pass. Run `pnpm lint` on its own when
+you want lint feedback, or rely on CI/an editor where the symlink issue
+doesn't reproduce.

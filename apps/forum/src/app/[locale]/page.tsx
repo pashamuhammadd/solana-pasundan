@@ -1,6 +1,23 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { buildPageMetadata } from "@/lib/seo";
 import type { ForumCategory } from "@solana-pasundan/database";
+
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const tMeta = await getTranslations({ locale, namespace: "meta.categories" });
+  return buildPageMetadata({
+    locale,
+    pathWithoutLocale: "",
+    title: tMeta("title"),
+    description: tMeta("description")
+  });
+}
 
 export default async function CategoriesPage({
   params

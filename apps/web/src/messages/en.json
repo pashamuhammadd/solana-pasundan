@@ -114,5 +114,39 @@
     "skills": "Skill Tags (comma separated)",
     "portfolio": "Portfolio Link",
     "submit": "Save Profile"
+  },
+  "meta": {
+    "defaultTitle": "Solana Pasundan — The Solana Builder Community for Pasundan & Indonesia",
+    "defaultDescription": "Solana Pasundan is an independent community for developers, designers, animators, and creators building the Solana ecosystem in Pasundan & Indonesia. Not a trading group or meme coin community.",
+    "home": {
+      "title": "The Solana Builder Community for Pasundan & Indonesia",
+      "description": "Learn, build, and collaborate in the Solana ecosystem with an independent builder community from Pasundan & Indonesia. Workshops, hackathons, mentoring, and a builder directory."
+    },
+    "builders": {
+      "title": "Builder Directory",
+      "description": "Browse developers, designers, animators, and creators building the Solana ecosystem with Solana Pasundan. Search by name, username, or skill."
+    },
+    "builderProfile": {
+      "titleSuffix": "Solana Pasundan Builder",
+      "fallbackBio": "A builder in the Solana Pasundan community."
+    },
+    "showcase": {
+      "title": "Project Showcase",
+      "description": "Real projects being built by Solana Pasundan builders in the Solana ecosystem — dApps, tools, and games."
+    },
+    "showcaseNew": {
+      "title": "Submit Your Project"
+    },
+    "devlog": {
+      "title": "Dev Log",
+      "description": "Live commit history straight from the Solana Pasundan GitHub repository — transparent, real-time platform progress."
+    },
+    "register": {
+      "title": "Create an Account",
+      "description": "Register for Solana Pasundan with a username and password, or connect your Solana wallet."
+    },
+    "onboarding": {
+      "title": "Complete Your Profile"
+    }
   }
 }

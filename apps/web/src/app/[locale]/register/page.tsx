@@ -1,7 +1,28 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { buildPageMetadata } from "@/lib/seo";
 import { RegisterForm } from "./register-form";
+
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta.register" });
+  // Account creation forms are low-value, often-duplicated search results
+  // (every community site has one) — noindex keeps it out of the index
+  // while still letting it be linked/followed normally.
+  return buildPageMetadata({
+    locale,
+    pathWithoutLocale: "/register",
+    title: t("title"),
+    description: t("description"),
+    noIndex: true
+  });
+}
 
 export default async function RegisterPage({
   params

@@ -29,5 +29,14 @@
     "builders": "Builder",
     "showcase": "Showcase",
     "devlog": "Dev Log"
+  },
+  "meta": {
+    "categories": {
+      "title": "Kategori Forum",
+      "description": "Diskusi teknis, showcase proyek, dan ruang kolaborasi builder Solana Pasundan — jelajahi kategori forum di bawah."
+    },
+    "newThread": {
+      "title": "Buat Thread Baru"
+    }
   }
 }

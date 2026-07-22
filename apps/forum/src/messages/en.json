@@ -29,5 +29,14 @@
     "builders": "Builders",
     "showcase": "Showcase",
     "devlog": "Dev Log"
+  },
+  "meta": {
+    "categories": {
+      "title": "Forum Categories",
+      "description": "Technical discussion, project showcases, and a space for Solana Pasundan builders to collaborate — browse the forum categories below."
+    },
+    "newThread": {
+      "title": "Create a New Thread"
+    }
   }
 }

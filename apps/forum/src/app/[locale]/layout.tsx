@@ -7,17 +7,67 @@ import { Navbar, Button, Footer } from "@solana-pasundan/ui";
 import { routing } from "@/i18n/routing";
 import { poppins, displayFont } from "@/fonts";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { SITE_NAME, SITE_URL, buildLanguageAlternates } from "@/lib/seo";
 import "../globals.css";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  title: "Forum — Solana Pasundan",
-  description: "Diskusi teknis, showcase proyek, dan kolaborasi builder Solana Pasundan.",
-  icons: { icon: "/favicon.svg", apple: "/logo.png" }
+// `Record<"id" | "en", string>` (not `Record<string, string>`): this
+// project's `noUncheckedIndexedAccess` tsconfig flag types every access
+// into a string-keyed Record as possibly `undefined`, even a literal `.id`
+// access. Keying on the exact locale union avoids that, as long as the
+// index expression is cast to the union (see `locale as "id" | "en"`).
+const DEFAULT_TITLE: Record<"id" | "en", string> = {
+  id: "Forum Solana Pasundan — Diskusi Teknis & Kolaborasi Builder",
+  en: "Solana Pasundan Forum — Technical Discussion & Builder Collaboration"
 };
+const DEFAULT_DESCRIPTION: Record<"id" | "en", string> = {
+  id: "Diskusi teknis, showcase proyek, dan kolaborasi builder Solana Pasundan — komunitas independen ekosistem Solana di Pasundan & Indonesia.",
+  en: "Technical discussion, project showcases, and collaboration for Solana Pasundan builders — an independent community for the Solana ecosystem in Pasundan & Indonesia."
+};
+
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const localeKey = locale as "id" | "en";
+  const title = DEFAULT_TITLE[localeKey] ?? DEFAULT_TITLE.id;
+  const description = DEFAULT_DESCRIPTION[localeKey] ?? DEFAULT_DESCRIPTION.id;
+  const canonical = `${SITE_URL}/${locale}`;
+  const ogLocale: Record<string, string> = { id: "id_ID", en: "en_US" };
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: title,
+      template: `%s · ${SITE_NAME}`
+    },
+    description,
+    icons: { icon: "/favicon.svg", apple: "/logo.png" },
+    alternates: {
+      canonical,
+      languages: buildLanguageAlternates("")
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: SITE_NAME,
+      locale: ogLocale[locale] ?? "id_ID",
+      type: "website"
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description
+    },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true } }
+  };
+}
 
 export default async function LocaleLayout({
   children,

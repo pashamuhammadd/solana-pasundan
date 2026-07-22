@@ -1,8 +1,35 @@
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Button } from "@solana-pasundan/ui";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { buildPageMetadata } from "@/lib/seo";
 import type { ForumThread } from "@solana-pasundan/database";
+
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const supabase = await getSupabaseServerClient();
+  const { data: category } = await supabase
+    .from("forum_categories")
+    .select("name, description")
+    .eq("slug", slug)
+    .maybeSingle();
+
+  if (!category) {
+    return { robots: { index: false, follow: false } };
+  }
+
+  return buildPageMetadata({
+    locale,
+    pathWithoutLocale: `/category/${slug}`,
+    title: category.name,
+    description: category.description || category.name
+  });
+}
 
 export default async function CategoryPage({
   params

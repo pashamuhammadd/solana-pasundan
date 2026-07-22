@@ -8,6 +8,7 @@ import { routing } from "@/i18n/routing";
 import { poppins, displayFont } from "@/fonts";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import { AuthNav } from "@/components/AuthNav";
+import { SITE_NAME, SITE_URL, buildLanguageAlternates, jsonLdHtml } from "@/lib/seo";
 import { Providers } from "./providers";
 import "../globals.css";
 
@@ -15,12 +16,52 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata(): Promise<Metadata> {
+/**
+ * Site-wide metadata defaults, inherited by every route unless a page
+ * overrides a given field in its own `generateMetadata`. `title.template`
+ * means child pages only need to set a bare title (e.g. "Builder
+ * Directory") — the " · Solana Pasundan" suffix is applied automatically.
+ */
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const ogLocale: Record<string, string> = { id: "id_ID", en: "en_US" };
+  const canonical = `${SITE_URL}/${locale}`;
+
   return {
-    title: "Solana Pasundan",
-    description:
-      "Komunitas builder Solana untuk Pasundan & Indonesia — belajar, membangun, dan berkolaborasi di ekosistem Solana.",
-    icons: { icon: "/favicon.svg", apple: "/logo.png" }
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: t("defaultTitle"),
+      template: `%s · ${SITE_NAME}`
+    },
+    description: t("defaultDescription"),
+    applicationName: SITE_NAME,
+    icons: { icon: "/favicon.svg", apple: "/logo.png" },
+    alternates: {
+      canonical,
+      languages: buildLanguageAlternates("")
+    },
+    openGraph: {
+      title: t("defaultTitle"),
+      description: t("defaultDescription"),
+      url: canonical,
+      siteName: SITE_NAME,
+      locale: ogLocale[locale] ?? "id_ID",
+      type: "website"
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("defaultTitle"),
+      description: t("defaultDescription")
+    },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+    verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : undefined
   };
 }
 
@@ -83,9 +124,27 @@ export default async function LocaleLayout({
     (s): s is { href: string; label: string } => Boolean(s.href)
   );
 
+  // Organization JSON-LD, rendered site-wide so every indexed page carries
+  // it (helps Google associate the site with an entity + logo for the
+  // Knowledge Panel / rich results, and feeds `sameAs` from whichever
+  // social links are configured).
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/logo.png`,
+    sameAs: socials.map((s) => s.href)
+  };
+
   return (
     <html lang={locale} className="dark">
       <body className={`${poppins.variable} ${displayFont.variable} font-sans`}>
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: jsonLdHtml(organizationJsonLd) }}
+        />
         <NextIntlClientProvider>
           <Providers>
             <Navbar

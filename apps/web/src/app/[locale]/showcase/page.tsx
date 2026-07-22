@@ -1,11 +1,28 @@
+import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Button, ShowcaseCard } from "@solana-pasundan/ui";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { buildPageMetadata } from "@/lib/seo";
 import type { ShowcaseProject } from "@solana-pasundan/database";
 
 type ShowcaseListItem = ShowcaseProject & {
   author: { username: string; display_name: string } | null;
 };
+
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta.showcase" });
+  return buildPageMetadata({
+    locale,
+    pathWithoutLocale: "/showcase",
+    title: t("title"),
+    description: t("description")
+  });
+}
 
 export default async function ShowcasePage({
   params

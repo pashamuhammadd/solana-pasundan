@@ -1,8 +1,26 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { Button } from "@solana-pasundan/ui";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { buildPageMetadata } from "@/lib/seo";
 import { createThread } from "../forum-actions";
+
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta.newThread" });
+  return buildPageMetadata({
+    locale,
+    pathWithoutLocale: "/new-thread",
+    title: t("title"),
+    description: t("title"),
+    noIndex: true
+  });
+}
 
 export default async function NewThreadPage({
   params,
