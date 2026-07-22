@@ -22,5 +22,12 @@
     "threadTitle": "Judul",
     "body": "Isi",
     "submit": "Publikasikan"
+  },
+  "footer": {
+    "tagline": "Komunitas builder independen untuk ekosistem Solana di Pasundan & Indonesia.",
+    "bottomText": "© {year} Solana Pasundan. Dibangun oleh komunitas, untuk komunitas.",
+    "builders": "Builder",
+    "showcase": "Showcase",
+    "devlog": "Dev Log"
   }
 }

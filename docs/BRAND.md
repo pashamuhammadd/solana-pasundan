@@ -61,10 +61,14 @@ Per the guideline:
 Implementation choice: **Poppins** is used site-wide for body/UI copy
 (`font-sans`, loaded via `next/font/google` in both apps' `fonts.ts`) since
 it's explicitly specified for two of the three wordmark elements and reads
-well at UI sizes. For the custom futuristic "SOLANA" face, **Space
-Grotesk** (`font-display`) is used as a free, geometric stand-in for hero
-headlines, stat numbers, and the nav wordmark — closest free match to
-"futuristic/tech" without licensing a custom font. If you have (or want to
+well at UI sizes. For the custom "SOLANA" face, **Plus Jakarta Sans**
+(`font-display`) is used as a free stand-in for hero headlines, stat
+numbers, and the nav wordmark.
+
+**Updated 2026-07-22:** originally Space Grotesk was used here for its
+geometric/technical character, but that read as too rigid/cold — swapped to
+Plus Jakarta Sans, which keeps a modern weight but has rounder terminals
+that fit the "ramah" (friendly) brand voice better. If you have (or want to
 commission) the actual custom typeface, swap the `--font-display` variable
 in `fonts.ts` and nothing else needs to change.
 

@@ -1,5 +1,5 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
-import { Button, Wordmark, AnimatedCounter, Reveal } from "@solana-pasundan/ui";
+import { Button, AnimatedCounter, Reveal } from "@solana-pasundan/ui";
 import { getSupabaseServerClient } from "@/lib/supabase";
 
 export default async function HomePage({
@@ -85,18 +85,13 @@ export default async function HomePage({
           </Reveal>
         </div>
       </section>
-
-      <footer className="border-t border-ink-muted py-10 text-center text-sm text-white/40">
-        <Wordmark className="text-base" />
-        <p className="mt-2">© {new Date().getFullYear()} Solana Pasundan</p>
-      </footer>
     </>
   );
 }
 
 function Stat({ value, label }: { value: number; label: string }) {
   return (
-    <div>
+    <div className="transition-transform duration-300 hover:-translate-y-0.5">
       <p className="font-display text-3xl font-bold text-white">
         <AnimatedCounter value={value} />
       </p>
@@ -107,8 +102,8 @@ function Stat({ value, label }: { value: number; label: string }) {
 
 function FocusCard({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-xl2 border border-ink-muted bg-ink-surface p-6">
-      <h3 className="font-semibold text-white">{title}</h3>
+    <div className="group rounded-xl2 border border-ink-muted bg-ink-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/50 hover:shadow-glow">
+      <h3 className="font-semibold text-white transition-colors group-hover:text-brand-teal">{title}</h3>
       <p className="mt-2 text-sm text-white/60">{body}</p>
     </div>
   );

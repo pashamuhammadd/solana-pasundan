@@ -3,7 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Navbar, Button, Wordmark } from "@solana-pasundan/ui";
+import { Navbar, Button, Footer } from "@solana-pasundan/ui";
 import { routing } from "@/i18n/routing";
 import { poppins, displayFont } from "@/fonts";
 import { getSupabaseServerClient } from "@/lib/supabase";
@@ -32,7 +32,7 @@ export default async function LocaleLayout({
   }
   setRequestLocale(locale);
 
-  const t = await getTranslations("nav");
+  const [t, tFooter] = await Promise.all([getTranslations("nav"), getTranslations("footer")]);
   const supabase = await getSupabaseServerClient();
   const {
     data: { user }
@@ -43,6 +43,15 @@ export default async function LocaleLayout({
     : null;
 
   const mainSiteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://solanapasundan.fun";
+
+  const SOCIAL_ENV_VARS: { envVar: string; label: string }[] = [
+    { envVar: "NEXT_PUBLIC_TWITTER_URL", label: "X / Twitter" },
+    { envVar: "NEXT_PUBLIC_GITHUB_URL", label: "GitHub" },
+    { envVar: "NEXT_PUBLIC_DISCORD_URL", label: "Discord" }
+  ];
+  const socials = SOCIAL_ENV_VARS.map((s) => ({ href: process.env[s.envVar], label: s.label })).filter(
+    (s): s is { href: string; label: string } => Boolean(s.href)
+  );
 
   return (
     <html lang={locale} className="dark">
@@ -66,9 +75,16 @@ export default async function LocaleLayout({
             }
           />
           <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">{children}</main>
-          <footer className="border-t border-ink-muted py-8 text-center text-sm text-white/40">
-            <Wordmark />
-          </footer>
+          <Footer
+            tagline={tFooter("tagline")}
+            quickLinks={[
+              { href: `${mainSiteUrl}/${locale}/builders`, label: tFooter("builders") },
+              { href: `${mainSiteUrl}/${locale}/showcase`, label: tFooter("showcase") },
+              { href: `${mainSiteUrl}/${locale}/devlog`, label: tFooter("devlog") }
+            ]}
+            socials={socials}
+            bottomText={tFooter("bottomText", { year: new Date().getFullYear() })}
+          />
         </NextIntlClientProvider>
         <Analytics />
       </body>

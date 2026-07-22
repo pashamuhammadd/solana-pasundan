@@ -22,5 +22,12 @@
     "threadTitle": "Title",
     "body": "Body",
     "submit": "Publish"
+  },
+  "footer": {
+    "tagline": "An independent builder community for the Solana ecosystem in Pasundan & Indonesia.",
+    "bottomText": "© {year} Solana Pasundan. Built by the community, for the community.",
+    "builders": "Builders",
+    "showcase": "Showcase",
+    "devlog": "Dev Log"
   }
 }

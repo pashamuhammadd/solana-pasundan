@@ -1,4 +1,4 @@
-import { Poppins, Space_Grotesk } from "next/font/google";
+import { Poppins, Plus_Jakarta_Sans } from "next/font/google";
 
 // Body / UI copy — matches the brand guide's PASUNDAN + tagline treatment.
 export const poppins = Poppins({
@@ -8,12 +8,15 @@ export const poppins = Poppins({
   display: "swap"
 });
 
-// Stand-in for the custom "futuristic/tech" SOLANA wordmark face until the
-// real font file is supplied (see docs/BRAND.md). Space Grotesk was chosen
-// for its geometric, technical character at a similar visual weight.
-export const displayFont = Space_Grotesk({
+// Stand-in for the custom "SOLANA" wordmark face until the real font file
+// is supplied (see docs/BRAND.md). Swapped 2026-07-22 from Space Grotesk
+// (too rigid/technical) to Plus Jakarta Sans — same modern weight, but
+// rounder terminals that read as friendlier, matching the "ramah" (friendly)
+// brand voice while staying clean enough for hero headlines and stat
+// numbers.
+export const displayFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["500", "700"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-display",
   display: "swap"
 });

@@ -11,7 +11,7 @@ export interface ShowcaseCardData {
 
 export function ShowcaseCard({ project }: { project: ShowcaseCardData }) {
   return (
-    <div className="overflow-hidden rounded-xl2 border border-ink-muted bg-ink-surface transition-shadow hover:shadow-glow-purple">
+    <div className="overflow-hidden rounded-xl2 border border-ink-muted bg-ink-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-glow-purple">
       <div className="aspect-video w-full overflow-hidden bg-brand-gradient">
         {project.coverImageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element

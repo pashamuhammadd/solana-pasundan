@@ -1,4 +1,4 @@
-import { Poppins, Space_Grotesk } from "next/font/google";
+import { Poppins, Plus_Jakarta_Sans } from "next/font/google";
 
 export const poppins = Poppins({
   subsets: ["latin"],
@@ -7,9 +7,10 @@ export const poppins = Poppins({
   display: "swap"
 });
 
-export const displayFont = Space_Grotesk({
+// Kept in sync with apps/web/src/fonts.ts — see that file's comment.
+export const displayFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["500", "700"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-display",
   display: "swap"
 });

@@ -12,7 +12,7 @@ export interface ProfileCardData {
 
 export function ProfileCard({ profile }: { profile: ProfileCardData }) {
   return (
-    <div className="rounded-xl2 border border-ink-muted bg-ink-surface p-5 transition-shadow hover:shadow-glow-purple">
+    <div className="rounded-xl2 border border-ink-muted bg-ink-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-glow-purple">
       <div className="flex items-start gap-4">
         <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-brand-gradient">
           {profile.avatarUrl ? (

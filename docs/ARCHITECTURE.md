@@ -50,17 +50,42 @@ See `supabase/migrations/0001_init.sql` for the full schema and
   the service-role key (which bypasses RLS) can touch it. That's
   intentional: nonces should never be readable by the client.
 
-## 3. Auth: wallet-first
+## 3. Auth: wallet-first, with a username/password fallback
 
 The user's stated priority: **wallet-based login is primary**, and *every*
 account must eventually connect a verified wallet (for future
-badges/points). A username/password fallback was scoped in the original
-requirements but **was never actually built** — there's no signup/login
-form for it anywhere in the code. The "logged in, new wallet" branch below
-exists for that future fallback but is currently unreachable in production
-since the only way to get a session today is through the wallet flow. If
-the fallback isn't needed, it's safe to remove that branch; if it is, build
-the actual signup/login UI before relying on it.
+badges/points), but a username/password fallback should also work.
+
+**Updated 2026-07-22: the fallback is now built.** `/api/auth/register` and
+`/api/auth/login` (`apps/web/src/lib/username-auth.ts`) implement it using
+the exact same shadow-email trick as wallet auth: Supabase Auth requires an
+email identity, so a password account gets a deterministic
+`<username>@user.solanapasundan.fun` address (different subdomain than
+wallet's `@wallet.solanapasundan.fun`, so the two auth methods never
+collide). Registration goes through the service-role admin client
+(`admin.auth.admin.createUser` with `email_confirm: true`) for the same
+reason wallet signup does — a plain client-side `supabase.auth.signUp()`
+would require confirming an email that can never receive mail. Unlike
+wallet auth, a password account genuinely has a password, so login/register
+both call `supabaseServer.auth.signInWithPassword()` directly instead of
+the generateLink/verifyOtp workaround. Both routes are rate-limited the
+same way as the wallet endpoints (`apps/web/src/lib/rate-limit.ts`), and
+login returns a deliberately generic "username or password wrong" error to
+avoid username enumeration.
+
+This also means the "logged in, new wallet" branch in `/api/auth/verify`
+(step 3 below) is **no longer dead code** — a password-registered user can
+now hit that path for real by clicking "Connect Wallet" from the navbar
+while already logged in (`AuthNav` shows a Connect Wallet prompt whenever
+`profiles.primary_wallet_address` is null), which is exactly the "every
+account eventually connects a wallet" flow this branch was originally built
+for.
+
+Known limitation: if `profiles.username` changes later (e.g. via
+onboarding), the password login identity stays tied to the ORIGINAL
+username used at registration, since the shadow email is fixed at account
+creation. Not fixed yet — acceptable for now, revisit if it causes real
+confusion.
 
 Flow implemented in `apps/web/src/app/api/auth/{challenge,verify}/route.ts`:
 
@@ -139,9 +164,11 @@ sharing would have added an indirection for no real benefit.
 
 See `docs/BRAND.md`. Short version: the real brand guideline (logo +
 palette + type) was reviewed as an image, not supplied as files, so the
-Tailwind preset encodes the exact colors/typography decisions, but the
-logo itself is a **placeholder SVG approximation** in
-`packages/ui/src/Logo.tsx` until the real vector file is provided.
+Tailwind preset encodes the exact colors/typography decisions. **Updated
+2026-07-22:** `Logo.tsx` now renders the real `/logo.png` (root-relative —
+must exist in both apps' `public/` folders) instead of the earlier
+placeholder SVG approximation. Display typography also swapped from Space
+Grotesk to Plus Jakarta Sans the same day — see `docs/BRAND.md` §Typography.
 
 ## 7. What's deliberately not built yet
 
@@ -188,3 +215,29 @@ Kept out on purpose (avoid over-engineering ahead of need):
   `/logo.png` (root-relative), which must exist in **both**
   `apps/web/public/logo.png` and `apps/forum/public/logo.png` — same
   per-app-copy pattern already used for `favicon.svg`.
+
+## 9. Phase 3 additions (2026-07-22)
+
+- **Username/password auth** — see §3 above and
+  `docs/DATABASE.md`/`apps/web/src/lib/username-auth.ts`. `/register` page
+  plus a `LoginModal` (`packages/ui/src/LoginModal.tsx`) reachable from a
+  single "Login" CTA in the navbar (`AuthNav`,
+  `apps/web/src/components/AuthNav.tsx`), which also swaps to an
+  `@username` + logout view once authenticated, and shows a "Connect
+  Wallet" prompt instead of hiding it entirely when a password-registered
+  user hasn't linked a wallet yet.
+- **Shared `Footer`** (`packages/ui/src/Footer.tsx`) — brand blurb + quick
+  links + optional social icons (only rendered if
+  `NEXT_PUBLIC_TWITTER_URL`/`NEXT_PUBLIC_GITHUB_URL`/`NEXT_PUBLIC_DISCORD_URL`
+  are set), used by both apps' layouts instead of each hand-rolling its own.
+  On `apps/web` the footer moved from being landing-page-only (it lived
+  inside `page.tsx`) to site-wide in `layout.tsx`, matching how the forum
+  app already worked.
+- **Friendlier display font** — see `docs/BRAND.md` §Typography (Space
+  Grotesk → Plus Jakarta Sans).
+- **Hover micro-interactions** — nav links get a sliding gradient underline,
+  the navbar logo scales slightly, `Button` gets a subtle
+  scale-up/scale-down on hover/press, and cards (`FocusCard`, `ProfileCard`,
+  `ShowcaseCard`) lift + glow on hover. All pure CSS transitions (Tailwind
+  `transition-*`/`hover:*` utilities) — no animation library, negligible
+  perf cost even on low-end phones.

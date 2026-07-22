@@ -14,3 +14,7 @@ export { AnimatedCounter } from "./AnimatedCounter";
 export { Reveal } from "./Reveal";
 export { SolanaWalletProviders } from "./WalletProviders";
 export { WalletConnectButton, useWalletAuth } from "./WalletConnectButton";
+export { LoginModal } from "./LoginModal";
+export type { LoginModalLabels } from "./LoginModal";
+export { Footer } from "./Footer";
+export type { FooterLink, FooterSocial } from "./Footer";

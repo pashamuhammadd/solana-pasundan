@@ -6,7 +6,38 @@
     "devlog": "Dev Log",
     "events": "Event",
     "forum": "Forum",
-    "connectWallet": "Connect Wallet"
+    "connectWallet": "Connect Wallet",
+    "login": "Login",
+    "logout": "Logout",
+    "connectWalletShort": "Connect Wallet"
+  },
+  "auth": {
+    "modalTitle": "Login ke Solana Pasundan",
+    "linkWalletTitle": "Hubungkan Wallet",
+    "connectWallet": "Connect Wallet",
+    "or": "atau",
+    "username": "Username",
+    "password": "Password",
+    "loginSubmit": "Login",
+    "noAccount": "Belum punya akun?",
+    "registerLink": "Register",
+    "close": "Tutup"
+  },
+  "footer": {
+    "tagline": "Komunitas builder independen untuk ekosistem Solana di Pasundan & Indonesia.",
+    "bottomText": "© {year} Solana Pasundan. Dibangun oleh komunitas, untuk komunitas."
+  },
+  "register": {
+    "title": "Buat akun kamu",
+    "subtitle": "Daftar pakai username dan password — wallet bisa kamu hubungkan kapan saja setelahnya.",
+    "username": "Username",
+    "password": "Password",
+    "confirmPassword": "Konfirmasi Password",
+    "submit": "Buat Akun",
+    "submitting": "Membuat akun...",
+    "passwordMismatch": "Password tidak cocok.",
+    "haveAccount": "Sudah punya akun?",
+    "loginLink": "Login"
   },
   "home": {
     "tagline": "BUILD · CONNECT · ELEVATE",
