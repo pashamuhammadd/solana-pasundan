@@ -35,7 +35,7 @@ export default async function NewThreadPage({
         <label className="block">
           <span className="mb-1.5 block text-sm text-white/70">{t("category")}</span>
           <select name="category" defaultValue={category} required className="w-full rounded-xl border border-ink-muted bg-ink-surface px-3.5 py-2.5 text-white">
-            {(categories ?? []).map((cat) => (
+            {(categories ?? []).map((cat: { slug: string; name: string }) => (
               <option key={cat.slug} value={cat.slug}>
                 {cat.name}
               </option>

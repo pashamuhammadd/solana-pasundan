@@ -1,6 +1,5 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
-import type { Database } from "./types";
 
 /**
  * Service-role Supabase client. NEVER import this into anything that
@@ -11,7 +10,7 @@ import type { Database } from "./types";
  * admin-only writes (e.g. seeding forum categories).
  */
 export function createSupabaseAdminClient() {
-  return createClient<Database>(
+  return createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
     {

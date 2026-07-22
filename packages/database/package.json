@@ -9,6 +9,10 @@
     "@supabase/supabase-js": "^2.47.10",
     "server-only": "^0.0.1"
   },
+  "devDependencies": {
+    "@solana-pasundan/config": "workspace:*",
+    "@types/node": "^22.10.1"
+  },
   "peerDependencies": {
     "next": ">=14"
   }

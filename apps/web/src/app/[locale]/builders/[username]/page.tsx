@@ -35,7 +35,7 @@ export default async function BuilderProfilePage({
 
       <div className="mt-4 flex flex-wrap gap-2">
         <RoleBadge role={profile.role_category} />
-        {profile.skill_tags.map((tag) => (
+        {profile.skill_tags.map((tag: string) => (
           <Chip key={tag}>{tag}</Chip>
         ))}
       </div>

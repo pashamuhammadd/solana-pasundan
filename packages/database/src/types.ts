@@ -131,19 +131,75 @@ export interface ProfileBadge {
 }
 
 /** Minimal shape matching what @supabase/supabase-js expects for typed queries. */
-export interface Database {
+export type Database = {
   public: {
     Tables: {
-      profiles: { Row: Profile; Insert: Partial<Profile> & Pick<Profile, "id" | "username" | "display_name">; Update: Partial<Profile> };
-      wallet_links: { Row: WalletLink; Insert: Partial<WalletLink> & Pick<WalletLink, "profile_id" | "wallet_address" | "provider">; Update: Partial<WalletLink> };
-      auth_challenges: { Row: AuthChallenge; Insert: Partial<AuthChallenge> & Pick<AuthChallenge, "wallet_address" | "nonce" | "expires_at">; Update: Partial<AuthChallenge> };
-      forum_categories: { Row: ForumCategory; Insert: Partial<ForumCategory> & Pick<ForumCategory, "slug" | "name">; Update: Partial<ForumCategory> };
-      forum_threads: { Row: ForumThread; Insert: Partial<ForumThread> & Pick<ForumThread, "category_id" | "author_id" | "title" | "slug" | "body">; Update: Partial<ForumThread> };
-      forum_posts: { Row: ForumPost; Insert: Partial<ForumPost> & Pick<ForumPost, "thread_id" | "author_id" | "body">; Update: Partial<ForumPost> };
-      forum_votes: { Row: ForumVote; Insert: Partial<ForumVote> & Pick<ForumVote, "voter_id" | "votable_type" | "votable_id" | "value">; Update: Partial<ForumVote> };
-      bookmarks: { Row: Bookmark; Insert: Partial<Bookmark> & Pick<Bookmark, "profile_id" | "votable_type" | "target_id">; Update: Partial<Bookmark> };
-      badges: { Row: Badge; Insert: Partial<Badge> & Pick<Badge, "slug" | "name">; Update: Partial<Badge> };
-      profile_badges: { Row: ProfileBadge; Insert: ProfileBadge; Update: Partial<ProfileBadge> };
+      profiles: {
+        Row: Profile;
+        Insert: Partial<Profile> & Pick<Profile, "id" | "username" | "display_name">;
+        Update: Partial<Profile>;
+        Relationships: [];
+      };
+      wallet_links: {
+        Row: WalletLink;
+        Insert: Partial<WalletLink> & Pick<WalletLink, "profile_id" | "wallet_address" | "provider">;
+        Update: Partial<WalletLink>;
+        Relationships: [];
+      };
+      auth_challenges: {
+        Row: AuthChallenge;
+        Insert: Partial<AuthChallenge> & Pick<AuthChallenge, "wallet_address" | "nonce" | "expires_at">;
+        Update: Partial<AuthChallenge>;
+        Relationships: [];
+      };
+      forum_categories: {
+        Row: ForumCategory;
+        Insert: Partial<ForumCategory> & Pick<ForumCategory, "slug" | "name">;
+        Update: Partial<ForumCategory>;
+        Relationships: [];
+      };
+      forum_threads: {
+        Row: ForumThread;
+        Insert: Partial<ForumThread> & Pick<ForumThread, "category_id" | "author_id" | "title" | "slug" | "body">;
+        Update: Partial<ForumThread>;
+        Relationships: [];
+      };
+      forum_posts: {
+        Row: ForumPost;
+        Insert: Partial<ForumPost> & Pick<ForumPost, "thread_id" | "author_id" | "body">;
+        Update: Partial<ForumPost>;
+        Relationships: [];
+      };
+      forum_votes: {
+        Row: ForumVote;
+        Insert: Partial<ForumVote> & Pick<ForumVote, "voter_id" | "votable_type" | "votable_id" | "value">;
+        Update: Partial<ForumVote>;
+        Relationships: [];
+      };
+      bookmarks: {
+        Row: Bookmark;
+        Insert: Partial<Bookmark> & Pick<Bookmark, "profile_id" | "votable_type" | "target_id">;
+        Update: Partial<Bookmark>;
+        Relationships: [];
+      };
+      badges: {
+        Row: Badge;
+        Insert: Partial<Badge> & Pick<Badge, "slug" | "name">;
+        Update: Partial<Badge>;
+        Relationships: [];
+      };
+      profile_badges: {
+        Row: ProfileBadge;
+        Insert: ProfileBadge;
+        Update: Partial<ProfileBadge>;
+        Relationships: [];
+      };
     };
+    Views: Record<string, never>;
+    Functions: Record<string, never>;
+    Enums: {
+      role_category: RoleCategory;
+    };
+    CompositeTypes: Record<string, never>;
   };
-}
+};

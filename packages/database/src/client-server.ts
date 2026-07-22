@@ -1,5 +1,4 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
-import type { Database } from "./types";
 
 /**
  * Server-side Supabase client for use inside Next.js Server Components,
@@ -13,7 +12,7 @@ export function createSupabaseServerClient(cookieStore: {
 }) {
   const cookieDomain = process.env.NEXT_PUBLIC_COOKIE_DOMAIN;
 
-  return createServerClient<Database>(
+  return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {

@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Button } from "@solana-pasundan/ui";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import type { ForumThread } from "@solana-pasundan/database";
 
 export default async function CategoryPage({
   params
@@ -41,7 +42,7 @@ export default async function CategoryPage({
         {(threads ?? []).length === 0 && (
           <p className="p-5 text-white/50">Belum ada thread di kategori ini.</p>
         )}
-        {(threads ?? []).map((thread) => (
+        {(threads ?? []).map((thread: ForumThread) => (
           <a
             key={thread.id}
             href={`/${locale}/thread/${thread.id}`}

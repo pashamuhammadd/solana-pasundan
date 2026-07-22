@@ -1,7 +1,4 @@
 {
   "extends": "@solana-pasundan/config/typescript/base.json",
-  "compilerOptions": {
-    "outDir": "dist"
-  },
   "include": ["src"]
 }

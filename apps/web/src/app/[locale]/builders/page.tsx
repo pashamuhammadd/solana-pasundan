@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { ProfileCard } from "@solana-pasundan/ui";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import type { Profile } from "@solana-pasundan/database";
 
 export default async function BuildersPage({
   params
@@ -28,7 +29,7 @@ export default async function BuildersPage({
         <p className="mt-10 text-white/50">Belum ada builder terdaftar. Jadilah yang pertama!</p>
       ) : (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {profiles.map((profile) => (
+          {profiles!.map((profile: Profile) => (
             <a key={profile.id} href={`/${locale}/builders/${profile.username}`}>
               <ProfileCard
                 profile={{

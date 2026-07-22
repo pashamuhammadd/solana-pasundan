@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import type { ForumCategory } from "@solana-pasundan/database";
 
 export default async function CategoriesPage({
   params
@@ -22,7 +23,7 @@ export default async function CategoriesPage({
       <p className="mt-2 text-white/60">{t("subtitle")}</p>
 
       <div className="mt-8 divide-y divide-ink-muted rounded-xl2 border border-ink-muted">
-        {(categories ?? []).map((category) => (
+        {(categories ?? []).map((category: ForumCategory) => (
           <a
             key={category.id}
             href={`/${locale}/category/${category.slug}`}

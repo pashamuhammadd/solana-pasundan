@@ -16,6 +16,15 @@ const ROLE_OPTIONS: Array<{ value: Profile["role_category"]; label: string }> = 
   { value: "other", label: "Other" }
 ];
 
+interface OnboardingLabels {
+  username: string;
+  displayName: string;
+  role: string;
+  skills: string;
+  portfolio: string;
+  submit: string;
+}
+
 export function OnboardingForm({
   locale,
   defaultValues,
@@ -23,7 +32,7 @@ export function OnboardingForm({
 }: {
   locale: string;
   defaultValues: Profile | null;
-  labels: Record<string, string>;
+  labels: OnboardingLabels;
 }) {
   const [isPending, startTransition] = useTransition();
 

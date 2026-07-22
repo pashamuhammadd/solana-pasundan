@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Button } from "@solana-pasundan/ui";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import { createReply, toggleThreadBookmark, toggleThreadUpvote } from "../../forum-actions";
+import type { ForumPost } from "@solana-pasundan/database";
 
 export default async function ThreadPage({
   params
@@ -58,7 +59,7 @@ export default async function ThreadPage({
           {thread.comment_count} {t("reply")}
         </h2>
 
-        {(posts ?? []).map((post) => (
+        {(posts ?? []).map((post: ForumPost) => (
           <div key={post.id} className="rounded-xl2 border border-ink-muted bg-ink-surface p-4">
             <p className="text-xs text-white/40">
               @{(post as unknown as { profiles?: { username?: string } }).profiles?.username ?? "builder"} ·{" "}
